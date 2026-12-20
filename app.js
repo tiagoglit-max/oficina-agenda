@@ -377,7 +377,7 @@ function card(a, staff) {
   const [sc, sl] = stat(a);
   return `<div class="card st s-${sc}"><div class="row"><h3>${staff ? a.hour + " · " : ""}${esc(s.name)}</h3><span class="badge">${sl}</span></div>
   <div class="vline">${v.photo ? thumb(v, "s") : ""}<div class="mut">${br(a.day)} às ${a.hour} · placa ${esc(v.plate)}${a.canceled ? " · Cancelado" : ""}</div></div>${staff ? `<div>${esc(p.name)} · ${esc(p.phone)}</div>` : ""}
-  ${a.canceled ? "" : `<div class="steps">${ST.map((n, i) => `<span class="${i <= a.status ? "on" : ""}">${n}</span>`).join("")}</div>`}
+  ${a.canceled ? "" : `<div class="steps">${ST.map((n, i) => (staff && open(a) && i > a.status ? `<button type="button" class="stp k${i}" data-a="setst" data-v="${a.id}:${i}" aria-label="Marcar como ${n}">${n}</button>` : `<span class="k${i} ${i <= a.status ? "on" : ""}">${n}</span>`)).join("")}</div>${staff && open(a) ? '<div class="mut" style="margin:-6px 0 8px;font-size:12px">Toque numa etapa para marcar.</div>' : ""}`}
   <div class="chips">${staff && open(a) ? btn("next", ["Confirmar", "Iniciar serviço", "Concluir"][a.status], "p", k) : ""}${canMove ? btn("move", "Remarcar", "", k) + btn("cancel", ask === "c" + a.id ? "Toque para confirmar" : "Cancelar", "", k) : ""}</div>
   ${edit === a.id ? picker() + `<div class="chips">${btn("savemove", "Salvar novo horário", "p", k)}</div>` : ""}${mediaBlock(a, staff)}${staff ? zap(a) : ""}</div>`;
 }
@@ -751,14 +751,21 @@ const actions = {
       render();
     }
   },
-  next(v) {
+  async next(v) {
     const a = by(D.appts, v);
-    return act(
-      sb
-        .from("appointments")
-        .update({ status: a.status + 1 })
-        .eq("id", v),
-    );
+    await actions.setst(v + ":" + (a.status + 1));
+  },
+  // marca o andamento do serviço e lembra de avisar o cliente
+  async setst(v) {
+    const [id, st] = String(v).split(":"),
+      n = Number(st),
+      a = by(D.appts, id);
+    if (!a || !(n > a.status) || n > 3) return;
+    if (await act(sb.from("appointments").update({ status: n }).eq("id", id)))
+      msg =
+        "Marcado como " +
+        ST[n] +
+        ". O cliente já recebeu o aviso no app. Para avisar também pelo WhatsApp, toque em Avisar no WhatsApp neste cartão.";
   },
   cancel(v) {
     if (twice("c" + v)) return act(sb.from("appointments").update({ canceled: true }).eq("id", v));
