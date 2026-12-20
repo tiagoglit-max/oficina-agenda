@@ -1,9 +1,9 @@
-// Cole aqui os dados do seu projeto Supabase (Project Settings > API).
-// Use a chave pública (anon / publishable). NUNCA a chave secreta (service_role / secret).
+// Dados do projeto Supabase (Project Settings > API).
+// Use apenas a chave pública (publishable / anon). NUNCA a chave secreta (secret / service_role).
 const CONFIG = {
-  url: "https://biyqflczkyxrlnqzbmpi.supabase.co/rest/v1/",
-  key: "sb_publishable_K-miwox7jkBD5TYxSpHLKQ_55fqkP-8"
+  url: "https://biyqflczkyxrlnqzbmpi.supabase.co",
+  key: "sb_publishable_TC4vHVh7dj_sKbrQs_yRfQ_Oq8Ce9W0"
 };
 
-// Nome que aparece na página de entrada e nos cabeçalhos. Troque pelo nome da sua oficina.
+// Nome que aparece na página de entrada e nos cabeçalhos.
 const BRAND = { nome: "Fhernandes" };
