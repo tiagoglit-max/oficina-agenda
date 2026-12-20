@@ -1,7 +1,7 @@
 // Cole aqui os dados do seu projeto Supabase (Project Settings > API).
 // Use a chave pública (anon / publishable). NUNCA a chave secreta (service_role / secret).
 const CONFIG = {
-  url: "https://iywxxjhxgdofglsdhtas.supabase.co",
+  url: "https://biyqflczkyxrlnqzbmpi.supabase.co/rest/v1/",
   key: "sb_publishable_K-miwox7jkBD5TYxSpHLKQ_55fqkP-8"
 };
 
